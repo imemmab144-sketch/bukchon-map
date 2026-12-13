@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f0e8">
+    <meta name="description" content="An interactive fieldwork map tracing cinematic locations in Bukchon, Seoul.">
+    <title>Bukchon, in the Frame — Seoul Fieldwork</title>
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://tile.openstreetmap.org">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="wordmark" href="#top" aria-label="Bukchon, in the Frame home">B<span>·</span>F</a>
+      <p class="masthead-note">A LOCATION STUDY · SEOUL, SOUTH KOREA</p>
+      <a class="top-link" href="#field-notes">FIELD NOTES <span aria-hidden="true">↘</span></a>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> WALKING THE FRAME</p>
+          <h1 id="page-title">Bukchon,<br><em>in the frame.</em></h1>
+          <p class="intro-description">Four points in the old city. A map, a walk, and the space between a filmed place and the place itself.</p>
+        </div>
+        <div class="field-date">
+          <span class="date-label">FIELDWORK DATE</span>
+          <p>Saturday, November 21, 2026</p>
+          <span class="date-time">AFTERNOON · KST</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Interactive map and location field notes">
+        <div class="map-column">
+          <div class="section-heading">
+            <div>
+              <span class="section-index">01 / THE WALK</span>
+              <h2>Four locations</h2>
+            </div>
+            <span class="map-hint">SELECT A MARKER TO EXPLORE</span>
+          </div>
+          <div class="map-frame">
+            <div id="map" role="region" aria-label="Interactive OpenStreetMap showing four film fieldwork locations in Jongno-gu, Seoul"></div>
+            <p class="map-fallback" id="map-fallback" hidden>Interactive map unavailable. Use the location list below to open each point in OpenStreetMap.</p>
+            <span class="map-stamp" aria-hidden="true">SEOUL<br>37°34′N</span>
+          </div>
+          <nav class="location-list" aria-label="Choose a fieldwork location">
+            <button class="location-choice" type="button" data-location="0" aria-pressed="true">
+              <span class="choice-number">01</span><span class="choice-name">Gye-dong 105</span><span class="choice-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="location-choice" type="button" data-location="1" aria-pressed="false">
+              <span class="choice-number">02</span><span class="choice-name">Hwa-dong 2</span><span class="choice-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="location-choice" type="button" data-location="2" aria-pressed="false">
+              <span class="choice-number">03</span><span class="choice-name">Sogyeok-dong 62</span><span class="choice-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="location-choice" type="button" data-location="3" aria-pressed="false">
+              <span class="choice-number">04</span><span class="choice-name">Yunboseon-gil</span><span class="choice-arrow" aria-hidden="true">↗</span>
+            </button>
+          </nav>
+          <p class="map-credit">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+        </div>
+
+        <article class="field-panel" id="field-notes" aria-live="polite" aria-atomic="false">
+          <div class="panel-topline">
+            <span class="section-index">02 / THE FIELD NOTE</span>
+            <span class="location-count" id="location-count">LOCATION 01 — 04</span>
+          </div>
+          <div class="location-title">
+            <p class="eyebrow" id="location-district">JONGNO-GU · SEOUL</p>
+            <h2 id="location-title">Gye-dong 105</h2>
+            <p class="address" id="location-address">105 Gye-dong, Jongno-gu, Seoul, South Korea</p>
+            <a class="map-link" id="external-map-link" href="https://www.openstreetmap.org/search?query=105%20Gye-dong%2C%20Jongno-gu%2C%20Seoul%2C%20South%20Korea" target="_blank" rel="noreferrer">OPEN IN OPENSTREETMAP <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="image-section">
+            <div class="image-heading">
+              <h3>On location</h3>
+              <span>ORIGINAL PHOTOGRAPHS <span class="count-mark">02</span></span>
+            </div>
+            <div class="photo-grid" id="photo-grid"></div>
+          </div>
+
+          <div class="film-section">
+            <div class="image-heading">
+              <h3>On screen</h3>
+              <span>BLACK-AND-WHITE FILM STILL <span class="count-mark">01</span></span>
+            </div>
+            <figure class="still-card" id="still-card"></figure>
+          </div>
+
+          <section class="analysis" aria-labelledby="analysis-heading">
+            <p class="eyebrow">A NOTE ON THE FRAME</p>
+            <h3 id="analysis-heading">Film analysis</h3>
+            <p id="analysis-copy">The film title, selected frame, and scene analysis will be added alongside the supplied still. This note is intentionally left open rather than inventing a film reading.</p>
+          </section>
+          <p class="asset-note">IMAGE SET · <span id="asset-set-name">01</span> OF 04</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>BUKCHON, IN THE FRAME</span>
+      <span>FIELDWORK · SEOUL · 2026</span>
+      <a href="https://www.openstreetmap.org/copyright">OPENSTREETMAP ATTRIBUTION</a>
+    </footer>
+  </body>
+</html>
